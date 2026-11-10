@@ -1,5 +1,11 @@
-/* Festive / Christmas theme — experiment. Toggle remembers the choice. */
+/* Festive / Christmas theme. Runs only from 1 Dec to 5 Jan (every year);
+   add ?festive=1 to the URL to preview it out of season. The switch
+   remembers the visitor's choice. */
 (function () {
+  var now = new Date();
+  var inSeason = now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 5);
+  if (!inSeason && !/[?&]festive=1\b/.test(window.location.search)) return;
+
   var KEY = "abc-festive";
   var root = document.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
