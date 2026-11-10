@@ -8,12 +8,8 @@
   try { enabled = localStorage.getItem(KEY) !== "off"; } catch (e) {}
 
   var header = document.querySelector(".site-header");
-  var heroContainer = document.querySelector(".hero .container");
-  var footerContainer = document.querySelector(".site-footer .container");
 
   var lights = null;
-  var greeting = null;
-  var footerNote = null;
   var canvas = null;
   var ctx = null;
   var flakes = [];
@@ -94,28 +90,6 @@
     flakes = [];
   }
 
-  /* Text bits --------------------------------------------------------------- */
-  function addText() {
-    if (heroContainer && !greeting) {
-      greeting = document.createElement("span");
-      greeting.className = "xmas-greeting";
-      greeting.innerHTML = "Merry Christmas<span>&#10052;</span>Happy New Year";
-      heroContainer.insertBefore(greeting, heroContainer.querySelector("h1"));
-    }
-    if (footerContainer && !footerNote) {
-      footerNote = document.createElement("p");
-      footerNote.className = "xmas-footer-note";
-      footerNote.textContent = "Happy holidays from ABC 🎄";
-      footerContainer.insertBefore(footerNote, footerContainer.querySelector("p"));
-    }
-  }
-
-  function removeText() {
-    if (greeting) greeting.remove();
-    if (footerNote) footerNote.remove();
-    greeting = footerNote = null;
-  }
-
   /* Switch ------------------------------------------------------------------ */
   var toggle = document.createElement("button");
   toggle.type = "button";
@@ -128,11 +102,9 @@
     toggle.setAttribute("aria-pressed", on ? "true" : "false");
     if (on) {
       buildLights();
-      addText();
       startSnow();
     } else {
       if (lights) { lights.remove(); lights = null; }
-      removeText();
       stopSnow();
     }
   }

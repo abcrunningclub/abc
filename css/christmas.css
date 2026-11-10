@@ -78,21 +78,6 @@
 }
 
 /* Hero ---------------------------------------------------------------------- */
-.xmas-greeting {
-  display: block;
-  margin-bottom: 18px;
-  font-size: 0.78rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--xmas-gold);
-  animation: hero-rise 0.9s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.xmas-greeting span {
-  color: var(--xmas-red);
-  margin: 0 0.9em;
-}
-
 .xmas .hero::after {
   content: "";
   position: absolute;
@@ -113,16 +98,6 @@
   content: "\2744";
   margin-right: 0.8em;
   color: var(--xmas-red);
-}
-
-.xmas .hero .eyebrow::before {
-  content: none;
-}
-
-.xmas-footer-note {
-  margin: 0 0 8px;
-  color: var(--xmas-gold);
-  letter-spacing: 0.08em;
 }
 
 /* On / off switch ----------------------------------------------------------- */
@@ -155,11 +130,9 @@
 
 @media (max-width: 620px) {
   .xmas-lights { height: 30px; padding: 0 10px; }
-  .xmas-greeting { font-size: 0.66rem; letter-spacing: 0.2em; }
   .xmas-toggle { left: 12px; bottom: 12px; padding: 7px 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .xmas-bulb,
-  .xmas-greeting { animation: none; }
+  .xmas-bulb { animation: none; }
 }
