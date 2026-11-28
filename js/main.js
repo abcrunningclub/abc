@@ -373,8 +373,9 @@ document.addEventListener("DOMContentLoaded", function () {
       date: "2026-11-21",
       title: "MG Pet Conference",
       location: "Hund Haus",
+      image: "images/gallery/mg-pet-conference.jpg",
       links: [
-        { label: "Brand Event", status: "Brand Event", url: "#", tbc: true }
+        { label: "View Album ↗", status: "View Album ↗", url: "https://drive.google.com/drive/folders/1yH6Q3mqyRi7_sRLfEvPSDCSnf-ZE0jtB" }
       ]
     },
     {
