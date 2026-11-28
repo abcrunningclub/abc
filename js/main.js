@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
       { name: "Pocari Sweat Trail", area: "Chiang Mai", date: "Nov 14–15", iso: "2026-11-14", lat: 18.8267708, lng: 98.961488 },
       { name: "MG Pet Conference", date: "Nov 21", iso: "2026-11-21", lat: 13.7460882, lng: 100.5920521 },
       { name: "A.B.C x Breeze | Dare to Sweat", date: "Nov 22", iso: "2026-11-22", lat: 13.7265493, lng: 100.5460656 },
-      { name: "A.B.C x rnrn", date: "Dec 6", iso: "2026-12-06", lat: 13.7462793, lng: 100.5326779 }
+      { name: "A.B.C x rnrn BANGKOK EDITION", date: "Dec 6", iso: "2026-12-06", lat: 13.7462793, lng: 100.5326779 }
     ];
 
     var nowForMap = new Date();
@@ -387,7 +387,7 @@ document.addEventListener("DOMContentLoaded", function () {
     },
     {
       date: "2026-12-06",
-      title: "A.B.C x rnrn",
+      title: "A.B.C x rnrn BANGKOK EDITION",
       location: "Siam Center",
       links: [
         { label: "To be Announced", url: "#", tbc: true }
