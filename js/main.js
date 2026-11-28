@@ -389,6 +389,7 @@ document.addEventListener("DOMContentLoaded", function () {
       date: "2026-12-06",
       title: "A.B.C x rnrn BANGKOK EDITION",
       location: "Siam Center",
+      image: "images/gallery/rnrn-bangkok-edition.jpg",
       links: [
         { label: "To be Announced", url: "#", tbc: true }
       ]
