@@ -382,8 +382,11 @@ document.addEventListener("DOMContentLoaded", function () {
       date: "2026-11-22",
       title: "A.B.C x Breeze | Dare to Sweat",
       location: "The Wireless Club",
+      image: "images/gallery/breeze-dare-to-sweat.jpg",
       links: [
-        { label: "Luma On! ↗", url: "https://luma.com/9h6yo2er" }
+        { label: "Luma On! ↗", url: "https://luma.com/9h6yo2er" },
+        { label: "View Album 1 ↗", url: "https://drive.google.com/drive/folders/1QrEnLbST9ijsMXaUdvhJezhgMRXnH-ic" },
+        { label: "View Album 2 ↗", url: "https://drive.google.com/drive/folders/17cTGTIfYVjPCWw-XAEBXeoDEPrSOrjDu" }
       ]
     },
     {
