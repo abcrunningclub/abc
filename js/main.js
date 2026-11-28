@@ -54,7 +54,8 @@ document.addEventListener("DOMContentLoaded", function () {
       { name: "A.B.C x Baytong Chicken Rice | Run for Rice", date: "Nov 8", iso: "2026-11-08", lat: 13.7081891, lng: 100.5431632 },
       { name: "Pocari Sweat Trail", area: "Chiang Mai", date: "Nov 14–15", iso: "2026-11-14", lat: 18.8267708, lng: 98.961488 },
       { name: "MG Pet Conference", date: "Nov 21", iso: "2026-11-21", lat: 13.7460882, lng: 100.5920521 },
-      { name: "A.B.C x Breeze | Dare to Sweat", date: "Nov 22", iso: "2026-11-22", lat: 13.7265493, lng: 100.5460656 }
+      { name: "A.B.C x Breeze | Dare to Sweat", date: "Nov 22", iso: "2026-11-22", lat: 13.7265493, lng: 100.5460656 },
+      { name: "A.B.C x rnrn", date: "Dec 6", iso: "2026-12-06", lat: 13.7462793, lng: 100.5326779 }
     ];
 
     var nowForMap = new Date();
@@ -382,6 +383,14 @@ document.addEventListener("DOMContentLoaded", function () {
       location: "The Wireless Club",
       links: [
         { label: "Luma On! ↗", url: "https://luma.com/9h6yo2er" }
+      ]
+    },
+    {
+      date: "2026-12-06",
+      title: "A.B.C x rnrn",
+      location: "Siam Center",
+      links: [
+        { label: "To be Announced", url: "#", tbc: true }
       ]
     }
   ];
