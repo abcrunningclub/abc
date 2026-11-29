@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
 
   function tbcColorClass(status) {
-    if (status === "Invited") return " btn-tbc-accent";
+    if (status === "Invited" || status === "Invitation Only") return " btn-tbc-accent";
     if (status === "Postponed") return " btn-tbc-red";
     return "";
   }
@@ -395,7 +395,7 @@ document.addEventListener("DOMContentLoaded", function () {
       location: "Siam Center",
       image: "images/gallery/rnrn-bangkok-edition.jpg",
       links: [
-        { label: "To be Announced", url: "#", tbc: true }
+        { label: "Invitation Only", status: "Invitation Only", url: "#", tbc: true }
       ]
     }
   ];
