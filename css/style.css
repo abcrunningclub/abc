@@ -1008,6 +1008,50 @@ section:last-of-type {
   color: var(--color-text-dim);
 }
 
+.event-row.has-cover {
+  grid-template-columns: 100px 144px 1fr auto;
+  gap: 28px;
+}
+
+.event-row.has-cover h3 {
+  font-size: 1.7rem;
+}
+
+.event-row.has-cover .meta {
+  font-size: 0.95rem;
+}
+
+.event-cover {
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+}
+
+.event-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.event-row:hover .event-cover:not(.empty) img {
+  transform: scale(1.06);
+}
+
+.event-cover.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.event-cover.empty img {
+  width: 58%;
+  height: auto;
+  opacity: 0.35;
+}
+
 @media (max-width: 620px) {
   .event-row {
     grid-template-columns: 42px 1fr auto;
@@ -1047,6 +1091,55 @@ section:last-of-type {
     padding: 8px 12px;
     font-size: 0.65rem;
     white-space: nowrap;
+  }
+
+  /* Poster on the left, date / title / button stacked beside it */
+  .event-row.has-cover {
+    grid-template-columns: 120px 1fr;
+    grid-template-areas:
+      "cover date"
+      "cover info"
+      "cover cta";
+    grid-template-rows: 1fr auto 1fr;
+    column-gap: 16px;
+    row-gap: 10px;
+  }
+
+  .event-row.has-cover .event-cover { grid-area: cover; }
+  .event-row.has-cover .event-info { grid-area: info; }
+
+  .event-row.has-cover .date-block {
+    grid-area: date;
+    align-self: end;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .event-row.has-cover .date-block .day,
+  .event-row.has-cover .date-block .day.range {
+    font-size: 1.5rem;
+  }
+
+  .event-row.has-cover .date-block .month {
+    font-size: 0.65rem;
+  }
+
+  .event-row.has-cover h3 {
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+    white-space: normal;
+  }
+
+  .event-row.has-cover .meta {
+    font-size: 0.75rem;
+    white-space: normal;
+  }
+
+  .event-row.has-cover .btn {
+    grid-area: cta;
+    align-self: start;
+    justify-self: start;
   }
 }
 

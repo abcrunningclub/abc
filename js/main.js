@@ -527,9 +527,12 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
+    // Once any event has a cover, every row keeps the slot so the columns stay aligned
+    var showCovers = upcoming.some(function (e) { return e.image; });
+
     upcoming.forEach(function (event) {
       var row = document.createElement("div");
-      row.className = "event-row";
+      row.className = showCovers ? "event-row has-cover" : "event-row";
 
       var startObj = new Date(event.date + "T00:00:00");
       var dayLabel = String(startObj.getDate());
@@ -552,9 +555,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
       var dayClass = event.endDate ? "day range" : "day";
 
+      var coverHTML = "";
+      if (showCovers) {
+        coverHTML = event.image
+          ? '<div class="event-cover"><img src="' + event.image + '" alt="' + event.title + '"></div>'
+          : '<div class="event-cover empty"><img src="images/logo-transparent.png" alt=""></div>';
+      }
+
       row.innerHTML =
         '<div class="date-block"><div class="' + dayClass + '">' + dayLabel + '</div><div class="month">' + monthLabelText + '</div></div>' +
-        '<div><h3>' + event.title + '</h3><p class="meta">' + (event.location || "Details coming soon") + '</p></div>' +
+        coverHTML +
+        '<div class="event-info"><h3>' + event.title + '</h3><p class="meta">' + (event.location || "Details coming soon") + '</p></div>' +
         ctaHTML;
 
       row.addEventListener("click", function (e) {
