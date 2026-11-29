@@ -1372,12 +1372,11 @@ section:last-of-type {
 }
 
 .partner-tier.tier-1 { grid-template-columns: repeat(3, 1fr); width: min(100%, 716px); }
-.partner-tier.tier-2 { grid-template-columns: repeat(8, 1fr); width: min(100%, 716px); }
-.partner-tier.tier-3 { --tier-gap: 24px; grid-template-columns: repeat(12, 1fr); width: 78%; }
+.partner-tier.tier-2 { grid-template-columns: repeat(3, 1fr); width: min(100%, 530px); }
+.partner-tier.tier-3 { --tier-gap: 24px; grid-template-columns: repeat(14, 1fr); width: 92%; }
 
-.tier-2 .partner-item { grid-column: span 2; }
-.tier-2 .partner-item:nth-child(5) { grid-column: 2 / span 2; }
 .tier-3 .partner-item { grid-column: span 2; }
+.tier-3 .partner-item:nth-child(8) { grid-column: 2 / span 2; }
 
 .partner-item {
   display: flex;
@@ -1402,8 +1401,13 @@ section:last-of-type {
   .partner-grid { gap: 36px; }
 
   .partner-tier { --tier-gap: 10px; }
-  .partner-tier.tier-2 { width: 92%; }
-  .partner-tier.tier-3 { --tier-gap: 8px; grid-template-columns: repeat(8, 1fr); width: 80%; }
+  .partner-tier.tier-2 { width: 68%; }
+  .partner-tier.tier-3 { --tier-gap: 8px; grid-template-columns: repeat(10, 1fr); width: 96%; }
+
+  /* 13 logos as 4 + 5 + 4 */
+  .tier-3 .partner-item:nth-child(8) { grid-column: span 2; }
+  .tier-3 .partner-item:nth-child(1),
+  .tier-3 .partner-item:nth-child(10) { grid-column: 2 / span 2; }
 
   .tier-1 .partner-logo-box { padding: 10px; }
   .tier-2 .partner-logo-box { padding: 7px; }
