@@ -678,6 +678,22 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  /* Partners: tier 3 scrolls sideways as one endless strip ------------------*/
+  var tier3 = document.querySelector(".partner-tier.tier-3");
+  if (tier3 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var tier3Items = Array.prototype.slice.call(tier3.children);
+    var marqueeTrack = document.createElement("div");
+    marqueeTrack.className = "marquee-track";
+    tier3Items.forEach(function (item) { marqueeTrack.appendChild(item); });
+    tier3Items.forEach(function (item) {
+      var copy = item.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      marqueeTrack.appendChild(copy);
+    });
+    tier3.appendChild(marqueeTrack);
+    tier3.classList.add("is-marquee");
+  }
+
   /* Fullscreen video lightbox --------------------------------------------*/
   var videoThumbs = document.querySelectorAll(".video-thumb");
   var videoModal = document.querySelector("#video-modal");
