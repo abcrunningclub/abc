@@ -916,6 +916,21 @@ section:last-of-type {
   }
 }
 
+/* Three across: same idea, the newest becomes a full-width banner */
+@media (min-width: 811px) and (max-width: 1083px) {
+  .gallery-grid:has(> :first-child:nth-last-child(3n + 1)) {
+    display: grid;
+    grid-template-columns: repeat(3, 240px);
+    justify-content: center;
+  }
+
+  .gallery-card:first-child:nth-last-child(3n + 1) {
+    grid-column: span 3;
+    width: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+
 @media (max-width: 810px) {
   .gallery-grid {
     display: grid;

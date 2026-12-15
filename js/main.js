@@ -56,6 +56,7 @@ document.addEventListener("DOMContentLoaded", function () {
       { name: "MG Pet Conference", date: "Nov 21", iso: "2026-11-21", lat: 13.7460882, lng: 100.5920521 },
       { name: "A.B.C x Breeze | Dare to Sweat", date: "Nov 22", iso: "2026-11-22", lat: 13.7265493, lng: 100.5460656 },
       { name: "A.B.C x rnrn BANGKOK EDITION", date: "Dec 6", iso: "2026-12-06", lat: 13.7462793, lng: 100.5326779 },
+      { name: "A.B.C x Gump's Cross | Unforgettable Miles", date: "Dec 13", iso: "2026-12-13", lat: 13.7161149, lng: 100.5067641 },
       { name: "A.B.C x MG x XYZ | A Holiday Run", area: "Chiang Mai", date: "Dec 26", iso: "2026-12-26", lat: 18.7983944, lng: 98.97118 }
     ];
 
@@ -397,6 +398,15 @@ document.addEventListener("DOMContentLoaded", function () {
       image: "images/gallery/rnrn-bangkok-edition.jpg",
       links: [
         { label: "Invitation Only", status: "Invitation Only", url: "#", tbc: true }
+      ]
+    },
+    {
+      date: "2026-12-13",
+      title: "A.B.C x Gump's Cross | Unforgettable Miles",
+      location: "Gump's Cross",
+      image: "images/gallery/gumps-cross-unforgettable-miles.jpg",
+      links: [
+        { label: "View Album ↗", status: "View Album ↗", url: "https://photos.app.goo.gl/hUyZYjj9mLaCyw4K7" }
       ]
     },
     {
