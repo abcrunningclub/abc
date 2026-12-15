@@ -397,7 +397,8 @@ document.addEventListener("DOMContentLoaded", function () {
       location: "Siam Center",
       image: "images/gallery/rnrn-bangkok-edition.jpg",
       links: [
-        { label: "Invitation Only", status: "Invitation Only", url: "#", tbc: true }
+        { label: "View Album 1 ↗", url: "https://drive.google.com/drive/folders/1Hp_fvs7zPzIB3Yyer7OvqDh7BAJKh8r0" },
+        { label: "View Album 2 ↗", url: "https://drive.google.com/drive/folders/1aBcbt-bzdFm3FoSTII5Sifq2mTU1AAdT" }
       ]
     },
     {
