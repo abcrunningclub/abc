@@ -396,6 +396,7 @@ section:last-of-type {
   border: 1px solid var(--color-line);
   overflow: hidden;
   background: #1a1a1a;
+  isolation: isolate;
 }
 
 #map .leaflet-tile-pane {
@@ -422,6 +423,47 @@ section:last-of-type {
 #map .popup-date {
   font-size: 0.72rem;
   color: var(--color-accent);
+}
+
+/* Event card inside a map popup */
+#map .pin-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+#map .pin-cover {
+  flex: none;
+  width: 76px;
+  height: 95px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+#map .pin-info {
+  min-width: 0;
+}
+
+#map .popup-place {
+  font-size: 0.72rem;
+  color: var(--color-text-dim);
+}
+
+#map .pin-more {
+  margin-top: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-accent);
+  background: transparent;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+#map .pin-more:hover {
+  background: var(--color-accent);
+  color: #050505;
 }
 
 .map-jump {

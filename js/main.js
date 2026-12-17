@@ -79,7 +79,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     var bangkokCenter = [13.74, 100.53];
-    var cityMap = L.map(mapEl, { scrollWheelZoom: false }).setView(bangkokCenter, 12);
+    // Zoom buttons sit bottom-left so they don't cover the event card.
+    var cityMap = L.map(mapEl, { scrollWheelZoom: false, zoomControl: false }).setView(bangkokCenter, 12);
+    L.control.zoom({ position: "bottomleft" }).addTo(cityMap);
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap contributors",
@@ -93,10 +95,50 @@ document.addEventListener("DOMContentLoaded", function () {
       iconAnchor: [7, 7]
     });
 
+    // A pin shares its date with an entry in `events` below; the title only
+    // matters when two events fell on the same day.
+    var eventForPin = function (pin) {
+      var sameDay = events.filter(function (ev) { return ev.date === pin.iso; });
+      if (sameDay.length < 2) return sameDay[0];
+      // Ignore capitals, punctuation and emoji, and allow the title to run longer.
+      var plain = function (text) { return text.toLowerCase().replace(/[^a-z0-9ก-๙]+/g, ""); };
+      return sameDay.filter(function (ev) { return plain(ev.title).indexOf(plain(pin.name)) === 0; })[0];
+    };
+
+    // Built when the popup opens, so the event data is already loaded by then.
+    var pinCard = function (pin) {
+      var ev = eventForPin(pin);
+      var add = function (parent, tag, className, text) {
+        var el = document.createElement(tag);
+        el.className = className;
+        if (text) el.textContent = text;
+        parent.appendChild(el);
+        return el;
+      };
+
+      var card = document.createElement("div");
+      card.className = "pin-card";
+      if (ev && ev.image) {
+        var img = add(card, "img", "pin-cover");
+        img.src = ev.image;
+        img.alt = "";
+      }
+      var info = add(card, "div", "pin-info");
+      add(info, "div", "popup-title", pin.name);
+      add(info, "div", "popup-date", pin.date);
+      if (ev) {
+        if (ev.location) add(info, "div", "popup-place", ev.location);
+        var more = add(info, "button", "pin-more", "View event");
+        more.type = "button";
+        more.addEventListener("click", function () { openModal(ev); });
+      }
+      return card;
+    };
+
     var placedPins = [];
     mapPins.forEach(function (e) {
-      var marker = L.marker([e.lat, e.lng], { icon: mapPinIcon }).addTo(cityMap)
-        .bindPopup('<div class="popup-title">' + e.name + '</div><div class="popup-date">' + e.date + '</div>');
+      var marker = L.marker([e.lat, e.lng], { icon: mapPinIcon, title: e.name }).addTo(cityMap)
+        .bindPopup(function () { return pinCard(e); }, { minWidth: 220, maxWidth: 260 });
       placedPins.push({ pin: e, marker: marker });
     });
 
