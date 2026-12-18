@@ -25,6 +25,50 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  /* Gallery search ---------------------------------------------------------*/
+  var gallerySearch = document.querySelector("#gallery-search");
+  var galleryGrid = document.querySelector("#gallery-grid");
+  if (gallerySearch && galleryGrid) {
+    var galleryStatus = document.querySelector("#gallery-status");
+    var galleryEmpty = document.querySelector("#gallery-empty");
+    var albumCards = Array.prototype.slice.call(galleryGrid.querySelectorAll(".gallery-card"));
+
+    // Ignore capitals, spaces and punctuation so "dutch mill" finds "Dutchmill"
+    // and "gumps" finds "Gump's". The image description carries the brand and
+    // venue, the heading carries the event name.
+    var plain = function (text) { return text.toLowerCase().replace(/[^a-z0-9ก-๙]+/g, ""); };
+    var haystacks = albumCards.map(function (card) {
+      var img = card.querySelector("img");
+      var title = card.querySelector("h3");
+      return plain((img ? img.alt : "") + " " + (title ? title.textContent : ""));
+    });
+
+    var filterAlbums = function () {
+      var words = gallerySearch.value.split(/\s+/).map(plain).filter(Boolean);
+      var searching = words.length > 0;
+      var shown = [];
+
+      albumCards.forEach(function (card, i) {
+        var match = words.every(function (word) { return haystacks[i].indexOf(word) !== -1; });
+        card.hidden = !match;
+        card.classList.remove("solo");
+        if (match) shown.push(card);
+      });
+
+      // The newest-card feature layouts assume the full list; drop them while filtering.
+      galleryGrid.classList.toggle("is-filtered", searching);
+      // On two columns an odd count would leave a card on its own at the left.
+      if (searching && shown.length % 2 === 1) shown[shown.length - 1].classList.add("solo");
+
+      galleryEmpty.hidden = !searching || shown.length > 0;
+      galleryStatus.textContent = searching && shown.length > 0
+        ? shown.length + " of " + albumCards.length + " albums"
+        : "";
+    };
+
+    gallerySearch.addEventListener("input", filterAlbums);
+  }
+
   /* City map --------------------------------------------------------------*/
   var mapEl = document.querySelector("#map");
   if (mapEl && window.L) {

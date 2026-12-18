@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="css/style.css?v=54">
+<link rel="stylesheet" href="css/style.css?v=64">
 <link rel="stylesheet" href="css/christmas.css?v=2">
 <link rel="icon" type="image/png" href="images/favicon-transparent.png">
 </head>
@@ -84,6 +84,11 @@
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Gallery</span>
+    </div>
+
+    <div class="gallery-search">
+      <input type="search" id="gallery-search" placeholder="Search by event or brand" aria-label="Search albums by event or brand name" autocomplete="off" enterkeyhint="search">
+      <p class="gallery-status" id="gallery-status" aria-live="polite"></p>
     </div>
 
     <div class="gallery-grid" id="gallery-grid">
@@ -181,7 +186,7 @@
         </div>
       </a>
       <div class="gallery-card">
-        <img src="images/gallery/shades-in-motion.avif" alt="A.B.C | Shades in Motion x MATY">
+        <img src="images/gallery/shades-in-motion.avif" alt="A.B.C | Shades in Motion x MATY x PLM Active">
         <div class="overlay">
           <h3>SHADES IN MOTION</h3>
           <div class="view-link-group">
@@ -249,6 +254,7 @@
         </div>
       </a>
     </div>
+    <p class="gallery-empty" id="gallery-empty" hidden>No albums match that search yet. Try an event or brand name.</p>
     <p class="note-text">More albums added after every run.</p>
   </div>
 </section>
@@ -263,7 +269,6 @@
     <div class="stats-row">
       <div class="stat"><div class="num" id="stat-events">14</div><div class="label">Events</div></div>
       <div class="stat"><div class="num" id="stat-locations">14</div><div class="label">Locations</div></div>
-      <div class="stat"><div class="num">1</div><div class="label">City, Endless Routes</div></div>
     </div>
   </div>
 </section>
@@ -510,14 +515,10 @@ end of hidden ABC Videos -->
       <a href="https://www.instagram.com/abcrunningclub.bkk/" target="_blank" rel="noopener" class="social-link">
         <span class="platform-group">
           <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
-          <span class="platform">Instagram</span>
-        </span>
-        <span class="arrow">↗</span>
-      </a>
-      <a href="https://www.strava.com/clubs/2241643/discussion" target="_blank" rel="noopener" class="social-link">
-        <span class="platform-group">
-          <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,17 10,7 13,13 20,3"/></svg>
-          <span class="platform">Strava</span>
+          <span class="platform-text">
+            <span class="platform">Instagram</span>
+            <span class="sub">@abcrunningclub.bkk</span>
+          </span>
         </span>
         <span class="arrow">↗</span>
       </a>
@@ -525,7 +526,7 @@ end of hidden ABC Videos -->
         <span class="platform-group">
           <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8c-1 0-2-.15-2.9-.43L5 21l1.2-3.6C4.8 16 4 14.1 4 12z"/></svg>
           <span class="platform-text">
-            <span class="platform">Line OA</span>
+            <span class="platform">Line OpenChat</span>
             <span class="sub">Password: abcd</span>
           </span>
         </span>
@@ -534,7 +535,10 @@ end of hidden ABC Videos -->
       <a href="https://www.tiktok.com/@abcrunningclub.bkk" target="_blank" rel="noopener" class="social-link">
         <span class="platform-group">
           <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 1.9 1.6 3.4 3.5 3.8v2.6c-1.3 0-2.5-.4-3.5-1.1v6.2c0 3-2.4 5.5-5.5 5.5S5.5 17.5 5.5 14.5c0-2.8 2.1-5.1 4.8-5.4v2.7c-1.2.3-2.1 1.4-2.1 2.7 0 1.5 1.3 2.8 2.8 2.8s2.8-1.3 2.8-2.8V3h2.7z"/></svg>
-          <span class="platform">TikTok</span>
+          <span class="platform-text">
+            <span class="platform">TikTok</span>
+            <span class="sub">@abcrunningclub.bkk</span>
+          </span>
         </span>
         <span class="arrow">↗</span>
       </a>
@@ -572,7 +576,7 @@ end of hidden ABC Videos -->
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/main.js?v=66"></script>
+<script src="js/main.js?v=67"></script>
 <script src="js/christmas.js?v=3"></script>
 </body>
 </html>
