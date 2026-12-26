@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="css/style.css?v=64">
+<link rel="stylesheet" href="css/style.css?v=65">
 <link rel="stylesheet" href="css/christmas.css?v=2">
 <link rel="icon" type="image/png" href="images/favicon-transparent.png">
 </head>
@@ -74,9 +74,15 @@
       <span class="eyebrow">Upcoming Events</span>
     </div>
 
+    <!-- Year-end greeting: main.js shows it up to 5 Jan 2027 -->
+    <div class="year-end" id="year-end" hidden>
+      <h2>Better Yearend,<br>Start Here</h2>
+      <p>Happy New Year 2027</p>
+    </div>
+
     <div id="upcoming-list"></div>
 
-    <p class="note-text">Full route, time, and sign-up link are posted here as soon as they're locked in.</p>
+    <p class="note-text" id="upcoming-note">Full route, time, and sign-up link are posted here as soon as they're locked in.</p>
   </div>
 </section>
 
@@ -576,7 +582,7 @@ end of hidden ABC Videos -->
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/main.js?v=67"></script>
+<script src="js/main.js?v=68"></script>
 <script src="js/christmas.js?v=3"></script>
 </body>
 </html>

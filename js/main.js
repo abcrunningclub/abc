@@ -629,8 +629,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     upcomingList.innerHTML = "";
 
+    var greeting = document.querySelector("#year-end");
+    var showGreeting = !!greeting && todayISO <= "2027-01-05";
+    if (greeting) greeting.hidden = !showGreeting;
+
+    // The "sign-up link posted here" note makes no sense under an empty list
+    var listNote = document.querySelector("#upcoming-note");
+    if (listNote) listNote.hidden = !upcoming.length;
+
     if (!upcoming.length) {
-      upcomingList.innerHTML = '<p class="note-text">No upcoming events posted yet — check back soon.</p>';
+      // The greeting stands in for the empty message while it is up
+      if (!showGreeting) upcomingList.innerHTML = '<p class="note-text">No upcoming events posted yet — check back soon.</p>';
       return;
     }
 
